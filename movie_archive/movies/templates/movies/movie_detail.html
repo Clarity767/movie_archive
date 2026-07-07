@@ -1,0 +1,78 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/movie_detail.css' %}">
+{% endblock %}
+{% block title %}{{ movie.title }} — Movie Archive{% endblock %}
+
+{% block content %}
+<div class="movie-detail">
+    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" class="movie-poster">
+
+    <div class="movie-info">
+        <h1>{{ movie.title }} ({{ movie.year }})</h1>
+        <p><strong>Режисер:</strong> {{ movie.director }}</p>
+        <p><strong>Жанр:</strong> {{ movie.genre }}</p>
+        <p class="movie-description">{{ movie.description }}</p>
+
+        {% if user.is_authenticated %}
+            <div class="movie-actions">
+                <a href="{% url 'movie_edit' movie.pk %}" class="btn">Редагувати</a>
+                <a href="{% url 'movie_delete' movie.pk %}" class="btn btn-danger">Видалити</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<section class="comments-section">
+    <h2>Коментарі ({{ comments.count }})</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'add_comment' movie.pk %}" class="comment-form">
+            {% csrf_token %}
+            {{ comment_form.text }}
+            <button type="submit" class="btn">Надіслати</button>
+        </form>
+    {% else %}
+        <p class="comment-login-hint">
+            <a href="{% url 'login' %}?next={{ request.path }}">Увійдіть</a>, щоб залишити коментар.
+        </p>
+    {% endif %}
+
+    <div class="comments-list">
+        {% for comment in comments %}
+            <div class="comment">
+                <div class="comment-header">
+                    <span class="comment-author">
+                        {% if comment.author.profile.avatar %}
+                            <img src="{{ comment.author.profile.avatar.url }}" alt="{{ comment.author.username }}" class="comment-avatar">
+                        {% else %}
+                            <span class="comment-avatar-initials" style="background-color: {{ comment.author.profile.avatar_color }};">
+                                {{ comment.author.profile.get_initials }}
+                            </span>
+                        {% endif %}
+                        {{ comment.author.username }}
+                    </span>
+                    <span class="comment-date">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <p class="comment-text">{{ comment.text }}</p>
+
+                <div class="comment-footer">
+                    {% if user.is_authenticated and comment.author != user %}
+                        <a href="{% url 'message_thread' comment.author.username %}" class="btn-link">Написати повідомлення</a>
+                    {% endif %}
+
+                    {% if comment.author == user %}
+                        <form method="post" action="{% url 'delete_comment' comment.pk %}" class="comment-delete-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-link btn-danger">Видалити</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <p>Коментарів поки немає. Будьте першим!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

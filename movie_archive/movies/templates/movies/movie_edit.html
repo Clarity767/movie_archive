@@ -1,0 +1,26 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/movie_edit.css' %}">
+{% endblock %}
+{% block title %}Редагування фільму{% endblock %}
+
+
+{% block content %}
+
+<div class="edit-container">
+    <h2>Редагувати фільм</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Зберегти
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

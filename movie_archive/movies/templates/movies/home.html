@@ -1,0 +1,23 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/home.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="home">
+
+    <h1>Кіноархів</h1>
+
+    <p>Це навчальний Django проєкт для збереження інформації про фільми.</p>
+
+    <p>Тут ти можеш додавати, редагувати та видаляти фільми.</p>
+
+    <a href="{% url 'movies' %}">
+        Перейти до каталогу фільмів
+    </a>
+
+</div>
+
+{% endblock %}

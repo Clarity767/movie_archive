@@ -1,0 +1,30 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block title %}Додати фільм{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/add_movie.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="form-wrapper">
+
+    <h1 class="page-title">Додати фільм</h1>
+
+    <div class="form-card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                Додати фільм
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

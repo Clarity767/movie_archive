@@ -1,0 +1,48 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h1 class="auth-title">Вхід</h1>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Увійти
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Немає акаунту?
+            <a href="{% url 'register' %}">Зареєструватись</a>
+        </p>
+
+    </div>
+
+</div>
+{% endblock %}

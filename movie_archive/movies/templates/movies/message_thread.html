@@ -1,0 +1,101 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ partner.username }}
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/messages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="thread">
+
+    <div class="thread-header">
+
+        <a href="{% url 'messages_list' %}" class="back">
+            ← Назад
+        </a>
+
+        <div class="partner">
+
+            <div class="avatar">
+                {% if partner.profile.avatar %}
+                    <img src="{{ partner.profile.avatar.url }}">
+                {% else %}
+                    {{ partner.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div>
+                <h2>{{ partner.username }}</h2>
+                <span class="online">
+                    🟢 Онлайн
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="chat">
+
+        {% for message in thread %}
+
+            {% if message.sender == request.user %}
+
+                <div class="message own">
+
+                    <div class="bubble">
+                        {{ message.text }}
+                    </div>
+
+                    <span class="date">
+                        {{ message.created_at|date:"H:i" }}
+                    </span>
+
+                </div>
+
+            {% else %}
+
+                <div class="message">
+
+                    <div class="bubble">
+                        {{ message.text }}
+                    </div>
+
+                    <span class="date">
+                        {{ message.created_at|date:"H:i" }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <div class="empty-chat">
+                Почніть спілкування 👋
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <form method="post" class="send-form">
+
+        {% csrf_token %}
+
+        {{ form.text }}
+
+        <button type="submit">
+            Надіслати
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

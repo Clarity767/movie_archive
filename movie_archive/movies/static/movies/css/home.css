@@ -1,0 +1,31 @@
+.home {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.home h1 {
+    font-size: 48px;
+    color: #2563eb;
+    margin-bottom: 25px;
+}
+
+.home p {
+    font-size: 20px;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.home a {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 28px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.home a:hover {
+    background: #1d4ed8;
+}

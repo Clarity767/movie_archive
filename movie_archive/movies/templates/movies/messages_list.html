@@ -1,0 +1,62 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block title %}Повідомлення{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/messages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="messages-page">
+
+    <h1 class="page-title">💬 Повідомлення</h1>
+
+    <div class="dialogs">
+
+        {% for dialog in dialogs %}
+        <a href="{% url 'message_thread' dialog.user.username %}" class="dialog-card">
+
+            <div class="avatar">
+                {% if dialog.user.profile.avatar %}
+                    <img src="{{ dialog.user.profile.avatar.url }}">
+                {% else %}
+                    {{ dialog.user.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div class="dialog-info">
+                <h3>{{ dialog.user.username }}</h3>
+
+                <p class="last-message">
+                    {{ dialog.last_message.text|truncatechars:35 }}
+                </p>
+            </div>
+
+            <div class="dialog-right">
+
+                <span class="time">
+                    {{ dialog.last_message.created_at|date:"H:i" }}
+                </span>
+
+                {% if dialog.unread_count %}
+                <span class="badge">
+                    {{ dialog.unread_count }}
+                </span>
+                {% endif %}
+
+            </div>
+
+        </a>
+        {% empty %}
+            <p class="empty">
+                У вас поки що немає повідомлень.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

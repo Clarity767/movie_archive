@@ -1,0 +1,32 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'movies/css/movie_delete.css' %}">
+{% endblock %}
+{% block content %}
+
+
+
+{% block title %}Видалення фільму{% endblock %}
+
+
+<div class="delete-container">
+
+    <h2>Видалити фільм?</h2>
+
+    <p>Ви впевнені, що хочете видалити <b>{{ object.title }}</b>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            Видалити
+        </button>
+    </form>
+
+    <a href="{% url 'movies' %}" class="cancel-link">
+        Скасувати
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Movie Archive{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'movies/css/base.css' %}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">Головна</a>
+        
+            {% if user.is_authenticated %}
+                <a href="{% url 'movies' %}">Фільми</a>
+                <a href="{% url 'add_movie' %}">Додати фільм</a>
+                <a href="{% url 'messages_list' %}">Повідомлення</a>
+                <a href="{% url 'profile' %}">Профіль</a>
+        
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Вийти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Увійти</a>
+                <a href="{% url 'register' %}">Реєстрація</a>
+            {% endif %}
+        </nav>
+    </header>
+
+<main class="container">
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer">
+    <p>&copy; {% now "Y" %} Movie Archive</p>
+</footer>
+
+</body>
+</html>
