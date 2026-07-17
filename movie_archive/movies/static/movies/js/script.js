@@ -1,79 +1,131 @@
-// Перше завдання
+// Перше завдання 
 
-let name = prompt("Введіть ваше ім'я:");
-let num = prompt("Введіть будь-яке число:");
-console.log(`Привіт, ${name}!`);
-console.log(Number(num));
-console.log(`Ваше число: ${num}, а його квадрат: ${Number(num) ** 2}`);
+let a = Number(prompt("Введіть перше число:"));
+let b = Number(prompt("Введіть друге число:"));
+
+let product = 1;
+
+for (let i = a; i <= b; i = i + 1) {
+    product = product * i;
+}
+
+console.log("Добуток чисел: " + product);
 
 
 // Друге завдання
 
 
-let username = prompt("Введіть ім'я користувача:");
-let age = Number(prompt("Введіть вік:"));
-let email = prompt("Введіть email:");
-let isOnline = confirm("Ви зараз онлайн?"); 
-console.log(username);
-console.log(age);
-console.log(email);
-console.log(isOnline);
+let a1 = Number(prompt("Введіть перше число:"));
+let b1 = Number(prompt("Введіть друге число:"));
 
-console.log(`Користувач ${username}, вік ${age}, email ${email}, зараз ${isOnline ? "онлайн" : "офлайн"}`);
+let bigger;
+if (a1 > b1) {
+    bigger = a1;
+} else {
+    bigger = b1;
+}
+
+let nsk = bigger;
+
+while (true) {
+    if (nsk % a1 == 0 && nsk % b1 == 0) {
+        break;
+    }
+    nsk = nsk + 1;
+}
+
+console.log("НСК: " + nsk);
 
 
 // Третє завдання
 
-let a = Number(prompt("Введіть перше число:"));
-let b = Number(prompt("Введіть друге число:"));
+let n = Number(prompt("Введіть число:"));
 
-console.log(a + b);
-console.log(a - b);
-console.log(a * b);
-console.log(a / b);
+let result = "";
+
+for (let i = 1; i <= 100; i = i + 1) {
+    if (i % n == 0) {
+        result = result + i + " ";
+    }
+}
+
+console.log("Кратні числа: " + result);
+
 
 // Четверте завдання
-const celsius = Number(prompt("Введіть температуру у °C:"));
-const fahrenheit = celsius * 9/5 + 32;
 
-console.log(`${celsius}°C — це ${fahrenheit}°F`);
+let n1 = Number(prompt("Введіть число:"));
+
+let sum = 0;
+
+while (n > 0) {
+    let lastDigit = n1 % 10;
+    sum = sum + lastDigit;
+    n1 = Math.floor(n / 10);
+}
+
+console.log("Сума цифр: " + sum);
+
 
 // П'яте завдання
-let age1 = Number(prompt("Введіть вік першої людини:"));
-let age2 = Number(prompt("Введіть вік другої людини:"));
-let age3 = Number(prompt("Введіть вік третьої людини:"));
 
-console.log(age1 >= 18 ? `Вік ${age1}: повнолітній` : `Вік ${age1}: неповнолітній`);
-console.log(age2 >= 18 ? `Вік ${age2}: повнолітній` : `Вік ${age2}: неповнолітній`);
-console.log(age3 >= 18 ? `Вік ${age3}: повнолітній` : `Вік ${age3}: неповнолітній`);
+let countPositive = 0;
+let countNegative = 0;
+let countZero = 0;
+let countDiv3 = 0;
+let countDiv5 = 0;
+
+for (let i = 1; i <= 15; i = i + 1) {
+    let x = Number(prompt("Введіть число номер " + i + ":"));
+
+    if (x > 0) {
+        countPositive = countPositive + 1;
+    }
+    
+    if (x < 0) {
+        countNegative = countNegative + 1;
+    }
+    
+    if (x == 0) {
+        countZero = countZero + 1;
+    }
+    
+    if (x % 3 == 0) {
+        countDiv3 = countDiv3 + 1;
+    }
+    
+    if (x % 5 == 0) {
+        countDiv5 = countDiv5 + 1;
+    }
+}
+
+console.log("Додатних: " + countPositive);
+console.log("Від'ємних: " + countNegative);
+console.log("Нулів: " + countZero);
+console.log("Кратних 3: " + countDiv3);
+console.log("Кратних 5: " + countDiv5);
 
 
 // Шосте завдання
 
-let taskCount = Number(prompt("Скільки завдань зараз?"));
+let answer;
 
-let added = Number(prompt("Скільки завдань додали?"));
-taskCount += added;
-console.log(taskCount);
-console.log(`Залишилось ${taskCount} завдань`);
+do {
+    let temp = Number(prompt("Введіть температуру:"));
+    let direction = prompt("Куди переводимо? C - у Фаренгейти, F - у Цельсії:");
+    
+    if (direction == "C" || direction == "c") {
+        let result = temp * 9 / 5 + 32;
+        console.log(temp + " градусів Цельсія = " + result + " градусів Фаренгейта");
+    }
+    
+    if (direction == "F" || direction == "f") {
+        let result = (temp - 32) * 5 / 9;
+        console.log(temp + " градусів Фаренгейта = " + result + " градусів Цельсія");
+    }
+    
+    answer = prompt("Хочете зробити ще одне переведення? (так/ні):");
+    
+} while (answer == "так");
 
-let done = Number(prompt("Скільки завдань виконали?"));
-taskCount -= done;
-console.log(taskCount);
-console.log(`Залишилось ${taskCount} завдань`);
-
-
-// Сьоме завдання
-
-let priceA = Number(prompt("Введіть ціну товару A:"));
-let priceB = Number(prompt("Введіть ціну товару B:"));
-
-console.log(priceA > priceB ? `Товар A дорожчий (${priceA}) за товар B (${priceB})` : `Товар B дорожчий (${priceB}) за товар A (${priceA})`);
-
-
-// Восьме завдання
-
-const correctAnswer = 'Django';
-const userAnswer = prompt("Який Python-фреймворк ми вивчаємо?");
-
-console.log(userAnswer === correctAnswer ? 'Правильно!' : 'Спробуй ще раз');
+console.log("Програму завершено!");
