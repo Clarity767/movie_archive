@@ -108,24 +108,19 @@ console.log("Кратних 5: " + countDiv5);
 
 // Шосте завдання
 
-let answer;
+let answer = "так";
 
-do {
-    let temp = Number(prompt("Введіть температуру:"));
-    let direction = prompt("Куди переводимо? C - у Фаренгейти, F - у Цельсії:");
-    
-    if (direction == "C" || direction == "c") {
-        let result = temp * 9 / 5 + 32;
-        console.log(temp + " градусів Цельсія = " + result + " градусів Фаренгейта");
-    }
-    
-    if (direction == "F" || direction == "f") {
-        let result = (temp - 32) * 5 / 9;
-        console.log(temp + " градусів Фаренгейта = " + result + " градусів Цельсія");
-    }
-    
-    answer = prompt("Хочете зробити ще одне переведення? (так/ні):");
-    
-} while (answer == "так");
+while (answer === "так") {
+    let temp = +prompt("Введіть температуру:");
+    let type = prompt("C - у Фаренгейти, F - у Цельсії");
 
-console.log("Програму завершено!");
+    if (type === "C" || type === "c") {
+        console.log(temp * 9 / 5 + 32);
+    } else if (type === "F" || type === "f") {
+        console.log((temp - 32) * 5 / 9);
+    }
+
+    answer = prompt("Ще раз? (так/ні)");
+}
+
+console.log("Кінець програми.");
