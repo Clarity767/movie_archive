@@ -1,126 +1,144 @@
-// Перше завдання 
-
-let a = Number(prompt("Введіть перше число:"));
-let b = Number(prompt("Введіть друге число:"));
-
-let product = 1;
-
-for (let i = a; i <= b; i = i + 1) {
-    product = product * i;
-}
-
-console.log("Добуток чисел: " + product);
-
-
-// Друге завдання
-
-
-let a1 = Number(prompt("Введіть перше число:"));
-let b1 = Number(prompt("Введіть друге число:"));
-
-let bigger;
-if (a1 > b1) {
-    bigger = a1;
-} else {
-    bigger = b1;
-}
-
-let nsk = bigger;
-
-while (true) {
-    if (nsk % a1 == 0 && nsk % b1 == 0) {
-        break;
-    }
-    nsk = nsk + 1;
-}
-
-console.log("НСК: " + nsk);
-
-
-// Третє завдання
-
-let n = Number(prompt("Введіть число:"));
-
-let result = "";
-
-for (let i = 1; i <= 100; i = i + 1) {
-    if (i % n == 0) {
-        result = result + i + " ";
-    }
-}
-
-console.log("Кратні числа: " + result);
-
-
-// Четверте завдання
-
-let n1 = Number(prompt("Введіть число:"));
-
-let sum = 0;
-
-while (n > 0) {
-    let lastDigit = n1 % 10;
-    sum = sum + lastDigit;
-    n1 = Math.floor(n / 10);
-}
-
-console.log("Сума цифр: " + sum);
-
-
-// П'яте завдання
-
-let countPositive = 0;
-let countNegative = 0;
-let countZero = 0;
-let countDiv3 = 0;
-let countDiv5 = 0;
-
-for (let i = 1; i <= 15; i = i + 1) {
-    let x = Number(prompt("Введіть число номер " + i + ":"));
-
-    if (x > 0) {
-        countPositive = countPositive + 1;
-    }
-    
-    if (x < 0) {
-        countNegative = countNegative + 1;
-    }
-    
-    if (x == 0) {
-        countZero = countZero + 1;
-    }
-    
-    if (x % 3 == 0) {
-        countDiv3 = countDiv3 + 1;
-    }
-    
-    if (x % 5 == 0) {
-        countDiv5 = countDiv5 + 1;
-    }
-}
-
-console.log("Додатних: " + countPositive);
-console.log("Від'ємних: " + countNegative);
-console.log("Нулів: " + countZero);
-console.log("Кратних 3: " + countDiv3);
-console.log("Кратних 5: " + countDiv5);
+const products = [
+    {
+      id: 1,
+      name: "Ноутбук",
+      category: "Електроніка",
+      price: 35000,
+      inStock: true,
+      rating: 4.8,
+    },
+    {
+      id: 2,
+      name: "Смартфон",
+      category: "Електроніка",
+      price: 28000,
+      inStock: false,
+      rating: 4.7,
+    },
+    {
+      id: 3,
+      name: "Навушники",
+      category: "Аксесуари",
+      price: 3200,
+      inStock: true,
+      rating: 4.5,
+    },
+    {
+      id: 4,
+      name: "Клавіатура",
+      category: "Аксесуари",
+      price: 1800,
+      inStock: true,
+      rating: 4.3,
+    },
+    {
+      id: 5,
+      name: "Миша",
+      category: "Аксесуари",
+      price: 1200,
+      inStock: false,
+      rating: 4.1,
+    },
+    {
+      id: 6,
+      name: "Монітор",
+      category: "Електроніка",
+      price: 14000,
+      inStock: true,
+      rating: 4.9,
+    },
+    {
+      id: 7,
+      name: "Принтер",
+      category: "Техніка",
+      price: 7500,
+      inStock: false,
+      rating: 4.2,
+    },
+    {
+      id: 8,
+      name: "Вебкамера",
+      category: "Техніка",
+      price: 2600,
+      inStock: true,
+      rating: 4.4,
+    },
+    {
+      id: 9,
+      name: "Колонки",
+      category: "Аксесуари",
+      price: 4100,
+      inStock: true,
+      rating: 4.6,
+    },
+    {
+      id: 10,
+      name: "Планшет",
+      category: "Електроніка",
+      price: 19500,
+      inStock: false,
+      rating: 4.7,
+    },
+  ];
 
 
-// Шосте завдання
+const names = products.map(product => product.name);
+console.log(names);
 
-let answer = "так";
 
-while (answer === "так") {
-    let temp = +prompt("Введіть температуру:");
-    let type = prompt("C - у Фаренгейти, F - у Цельсії");
 
-    if (type === "C" || type === "c") {
-        console.log(temp * 9 / 5 + 32);
-    } else if (type === "F" || type === "f") {
-        console.log((temp - 32) * 5 / 9);
-    }
 
-    answer = prompt("Ще раз? (так/ні)");
-}
+const productById7 = products.find(product => product.id === 7);
+console.log(productById7);
 
-console.log("Кінець програми.");
+
+
+
+const allInStock = products.every(product => product.inStock);
+console.log(allInStock); 
+
+
+
+const electronics = products.filter(product => product.category === "Електроніка");
+console.log(electronics);
+
+
+
+const pricesIncreased = products.map(product => ({
+  ...product,
+  price: Math.round(product.price * 1.15),
+}));
+console.log(pricesIncreased);
+
+
+
+const sortedByPriceDesc = [...products].sort((a, b) => b.price - a.price);
+console.log(sortedByPriceDesc);
+
+
+
+const topRatedProduct = products.reduce((best, current) =>
+  current.rating > best.rating ? current : best
+);
+console.log(topRatedProduct);
+
+
+
+
+const totalPrice = products.reduce((sum, product) => sum + product.price, 0);
+console.log(totalPrice); 
+
+
+
+const filteredProducts = products.filter(
+  product => product.inStock && product.rating >= 4.5
+);
+console.log(filteredProducts);
+
+
+
+const productStatuses = products.map(product => ({
+  name: product.name,
+  status: product.inStock ? "Є в наявності" : "Немає в наявності",
+}));
+console.log(productStatuses);
