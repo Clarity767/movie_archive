@@ -77,3 +77,21 @@ class Message(models.Model):
 
     def __str__(self):
         return f'{self.sender} → {self.recipient}: {self.text[:30]}'
+
+
+
+class Score(models.Model):
+
+    player_name = models.CharField(max_length=50, verbose_name="Ім'я гравця")
+    game_name = models.CharField(max_length=50, default="reaction", verbose_name="Назва гри")
+    score = models.IntegerField(verbose_name="Результат (мс)")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата створення")
+ 
+    class Meta:
+        ordering = ["score"]  
+        verbose_name = "Результат"
+        verbose_name_plural = "Результати"
+ 
+    def __str__(self):
+        return f"{self.player_name} — {self.score} мс ({self.game_name})"
+ 

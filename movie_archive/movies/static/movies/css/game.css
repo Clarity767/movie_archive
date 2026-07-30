@@ -1,0 +1,202 @@
+/* Общие стили для обертки игры и таблицы */
+.wrapper {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+h1 {
+    color: #333333;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.hint {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* --- ИГРОВОЕ ПОЛЕ (GAME BOX) --- */
+.game-box {
+    width: 100%;
+    min-height: 200px;
+    margin: 20px 0;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-sizing: border-box;
+}
+
+.game-box:active {
+    transform: scale(0.99);
+}
+
+/* Состояния интерактивного поля */
+.game-box--idle {
+    background-color: #4a90e2; /* Приятный синий для ожидания старта */
+}
+
+.game-box--waiting {
+    background-color: #e04b4b; /* Насыщенный красный — жди зеленого */
+}
+
+.game-box--click {
+    background-color: #2ecc71; /* Яркий зеленый — время кликать! */
+}
+
+.game-box--finished {
+    background-color: #34495e; /* Темно-серый — раунд завершен */
+}
+
+/* --- КНОПКИ И УПРАВЛЕНИЕ --- */
+.controls button {
+    background-color: #2c3e50;
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.controls button:hover {
+    background-color: #1a252f;
+}
+
+.controls button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+/* --- БЛОК РЕЗУЛЬТАТОВ И ИМЕНИ --- */
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px dashed #ddd;
+}
+
+.result p {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+#result-time {
+    font-size: 22px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.result label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.result input[type="text"] {
+    width: 80%;
+    max-width: 250px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    outline: none;
+    text-align: center;
+}
+
+.result input[type="text"]:focus {
+    border-color: #4a90e2;
+}
+
+#save-btn {
+    background-color: #27ae60;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+#save-btn:hover {
+    background-color: #219653;
+}
+
+.save-message {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* --- ТАБЛИЦА ЛИДЕРОВ --- */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: left;
+}
+
+.leaderboard-table th, 
+.leaderboard-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.leaderboard-table th {
+    background-color: #f4f6f7;
+    color: #34495e;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.leaderboard-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* Выделение топ-3 мест */
+.leaderboard-table tbody tr:nth-child(1) { font-weight: bold; color: #d4af37; } /* Золото */
+.leaderboard-table tbody tr:nth-child(2) { font-weight: bold; color: #95a5a6; } /* Серебро */
+.leaderboard-table tbody tr:nth-child(3) { font-weight: bold; color: #ca6f1e; } /* Бронза */
+
+/* Ссылки переходов */
+.leaderboard-link {
+    margin-top: 25px;
+}
+
+.leaderboard-link a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.leaderboard-link a:hover {
+    color: #217dbb;
+    text-decoration: underline;
+}

@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблиця лідерів — Реакція</title>
+    <link rel="stylesheet" href="{% static 'movies/css/game.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Таблиця лідерів</h1>
+        <p class="hint">Топ-10 найшвидших реакцій (менше мс — краще)</p>
+
+        {% if scores %}
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Гравець</th>
+                        <th>Час (мс)</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in scores %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ s.player_name }}</td>
+                            <td>{{ s.score }}</td>
+                            <td>{{ s.created_at|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Поки що немає жодного результату. Стань першим!</p>
+        {% endif %}
+
+        <p class="leaderboard-link">
+            <a href="{% url 'game' %}">← Повернутись до гри</a>
+        </p>
+    </div>
+</body>
+<script>
+    window.CSRF_TOKEN = '{{ csrf_token }}';
+</script>
+
+<script src="{% static 'movies/js/script.js' %}"></script>
+</html>

@@ -12,7 +12,10 @@ body {
     display: flex;
     flex-direction: column;
 }
-
+.dark-theme {
+    background-color: #121212;
+    color: #e8e8e8;
+}
 .header {
     background: #2563eb;
 }

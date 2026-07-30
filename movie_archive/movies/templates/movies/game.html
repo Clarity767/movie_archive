@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Гра "Реакція"</title>
+    <link rel="stylesheet" href="{% static 'movies/css/game.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Тест на реакцію</h1>
+        <p class="hint">
+            Натисни «Старт», зачекай, поки поле стане <b>зеленим</b>, і клацни якомога швидше.
+            Якщо клацнеш зарано — доведеться почати спочатку.
+        </p>
+
+        <div id="game-box" class="game-box game-box--idle">
+            Натисни «Старт», щоб почати
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" type="button">Старт</button>
+        </div>
+
+        <div id="result" class="result" hidden>
+            <p>Твій час реакції: <span id="result-time"></span> мс</p>
+            <label for="player-name">Ім'я гравця:</label>
+            <input type="text" id="player-name" maxlength="50" placeholder="Анонім">
+            <button id="save-btn" type="button">Зберегти результат</button>
+            <p id="save-message" class="save-message"></p>
+        </div>
+
+        <p class="leaderboard-link">
+            <a href="{% url 'leaderboard' %}">Таблиця лідерів →</a>
+            <a href="{% url 'home' %}">← На головну</a>
+        </p>
+    </div>
+
+
+    <form id="csrf-form" hidden>{% csrf_token %}</form>
+
+</body>
+<script>
+    window.CSRF_TOKEN = '{{ csrf_token }}';
+</script>
+
+<script src="{% static 'movies/js/script.js' %}"></script>
+</html>

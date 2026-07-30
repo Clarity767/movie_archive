@@ -5,14 +5,20 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.views.generic import DetailView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-
+from django.http import JsonResponse, HttpResponseBadRequest, HttpResponseNotAllowed
+from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.http import require_POST
+import json
 from django.contrib.auth.models import User
 from .models import Message
 from .forms import MessageForm
 
 from .forms import RegisterForm, LoginForm, ProfileForm, MovieForm, CommentForm
-from .models import Movie, Comment, Profile
+from .models import Movie, Comment, Profile, Score
 
+ 
+GAME_NAME = "reaction"
+ 
 
 def get_or_create_profile(user):
     profile, created = Profile.objects.get_or_create(user=user)
@@ -298,3 +304,45 @@ def profile_view(request):
         'form': form,
         'profile': profile,
     })
+
+
+
+
+
+ 
+def game_view(request):
+    return render(request, "movies/game.html")
+ 
+ 
+
+
+
+def leaderboard_view(request):
+
+    scores = Score.objects.filter(game_name="reaction").order_by('score')[:10]
+    return render(request, "movies/leaderboard.html", {"scores": scores})
+
+@require_POST
+def save_score_view(request):
+
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        player_name = data.get('player_name', 'Анонім').strip()
+        score_value = data.get('score')
+
+        if not player_name:
+            player_name = 'Анонім'
+
+        if score_value is None:
+            return JsonResponse({'status': 'error', 'message': 'Missing score'}, status=400)
+
+
+        Score.objects.create(
+            player_name=player_name,
+            score=int(score_value),
+            game_name="reaction"
+        )
+        return JsonResponse({'status': 'success'})
+        
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
